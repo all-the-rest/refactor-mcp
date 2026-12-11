@@ -1,6 +1,6 @@
 {
   "name": "@all-the.rest/refactor-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "stdio MCP server for semantic, LSP-backed refactorings across many programming languages, plus tree-sitter AST inspection",
   "type": "module",
   "bin": {
