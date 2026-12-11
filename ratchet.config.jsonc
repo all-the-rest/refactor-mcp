@@ -1,0 +1,41 @@
+// The gates of this repository, enforced by ratchet in CI
+// (.github/workflows/agent-gates.yml and the publish workflow).
+//
+// The preset ships the canonical agent rules (AGENT.md presence and size,
+// `Verify:` footers on commits, untouched gates); the rules below count
+// this project's own debt classes. Every counter prints one integer.
+[
+  { "preset": "agent-rules" },
+  {
+    "name": "refactor-mcp",
+    "rules": {
+      "dependency-count": {
+        "class": "supply-chain debt",
+        "incident": "prevention: no instance in this project yet — the dependency surface was written down nowhere, so it could only grow silently; this baseline records today's count",
+        "unit": "dependency entries",
+        "direction": "ceiling",
+        "tier": "fast",
+        "description": "counts the entries of dependencies and devDependencies in package.json via node; a new dependency raises the count and needs a deliberate baseline raise with a reason",
+        "count": { "command": ["sh", "-c", "node -e \"const p=require('./package.json'); process.stdout.write(String(Object.keys(p.dependencies||{}).length+Object.keys(p.devDependencies||{}).length))\""] }
+      },
+      "no-unfinished-marker": {
+        "class": "unfinished work",
+        "incident": "prevention: a TODO/FIXME left in src is unfinished work that silently becomes permanent; the count is textual, so a marker in a comment or a string counts too — it can only be too high, never too low",
+        "unit": "occurrences",
+        "direction": "ceiling",
+        "tier": "fast",
+        "description": "counts TODO/FIXME/XXX markers in every file under src/",
+        "count": { "command": ["sh", "-c", "grep -rInoE 'TODO|FIXME|XXX' src 2>/dev/null | wc -l | tr -d '[:space:]'"] }
+      },
+      "no-machine-path-in-source": {
+        "class": "a machine-specific path baked into the source",
+        "incident": "prevention: no instance in this project yet — a home path under src/ would make the built server machine-specific",
+        "unit": "occurrences",
+        "direction": "ceiling",
+        "tier": "fast",
+        "description": "counts home-directory path prefixes in every file under src/; textual match, comments and strings included",
+        "count": { "command": ["sh", "-c", "grep -rInoE '/Users/|/home/' src 2>/dev/null | wc -l | tr -d '[:space:]'"] }
+      }
+    }
+  }
+]

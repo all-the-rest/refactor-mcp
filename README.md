@@ -186,6 +186,16 @@ Tests mit optional installierter Grammar laufen automatisch mit
 wird **nicht** committet; danach `package.json`/`pnpm-lock.yaml` per
 `git checkout -- package.json pnpm-lock.yaml` zurücksetzen).
 
+Qualitäts-Gates laufen zusätzlich über [ratchet](https://github.com/all-the-rest/ratchet-cli)
+(Regeln in `ratchet.config.jsonc`, Baseline in `ratchet.baseline.json` —
+Preset `agent-rules` plus projekt-eigene Zähler für Dependency-Anzahl,
+TODO-Marker und Maschinenpfade in `src/`). Lokal `ratchet check` vor jedem
+Commit ausführen (Commits tragen einen `Verify:`-Footer); in CI laufen die
+Gates als `agent-gates.yml` sowie als Schritt im Publish-Workflow vor dem
+`pnpm publish`. Die Baseline bewegt sich nur in der deklarierten Richtung
+(Decke darf nur sinken) — zurück geht es nur per `ratchet baseline raise`
+mit Begründung.
+
 ### Veröffentlichung (npm, Trusted Publishing)
 
 Releases laufen über GitHub Actions (`.github/workflows/publish.yml`) mit

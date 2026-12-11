@@ -24,6 +24,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          # Full history for the ratchet `unverified-commits` gate below.
+          fetch-depth: 0
 
       # Reads the pinned pnpm version from the packageManager field.
       - uses: pnpm/action-setup@v4
@@ -37,6 +40,16 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
       - run: pnpm test
+
+      # Ratchet gates (preset + project rules in ratchet.config.jsonc)
+      # must pass before anything is published.
+      - name: Ratchet gates
+        uses: all-the-rest/ratchet-cli@dcb6a489d13aa9c7513584caf739deb7d97dcaee # v0.8.0
+        with:
+          mode: validate
+          version: v0.8.0
+          tier: fast
+          args: --no-ratchet
 
       - name: Check tag matches package version
         if: github.ref_type == 'tag'

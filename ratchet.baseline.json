@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "rules": {
+    "dependency-count": {
+      "value": 6
+    },
+    "gates-untouched": {
+      "value": 0
+    },
+    "no-machine-path-in-source": {
+      "value": 0
+    },
+    "no-unfinished-marker": {
+      "value": 0
+    },
+    "plan-status-line": {
+      "value": 0
+    },
+    "rule-file-max-lines": {
+      "value": 11
+    },
+    "rule-file-name": {
+      "value": 0
+    },
+    "rule-file-present": {
+      "value": 1
+    },
+    "unverified-commits": {
+      "value": 7
+    }
+  }
+}
