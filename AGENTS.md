@@ -4,7 +4,8 @@
 - Jede Änderung an Tools die Tool-Tabelle in `README.md` aktualisieren.
 - Projekte der `tests/`-Suiten: Unit + Fake-LSP-E2E + MCP-Protokoll-E2E sind Default;
   echte Sprachserver nur hinter `REFACTOR_REAL_LSP=1` (npx-Downloads).
-- `npm test`, `npm run build` und `npm pack --dry-run` müssen grün sein, bevor abgegeben wird.
+- `pnpm test`, `pnpm run build` und `pnpm pack --dry-run` müssen grün sein, bevor abgegeben wird.
+- Paketmanager ist pnpm (`pnpm-lock.yaml`, `packageManager`-Feld in `package.json`) — kein `package-lock.json`, kein npm für Repo-Tooling. Die Laufzeit-Auto-Install der Sprachserver per `npx` bleibt davon unberührt (Endnutzer-Verhalten).
 - Schreibende Refactorings kommen ausschließlich aus LSP-Servern (WorkspaceEdits).
   Tree-sitter bleibt lesende Inspektion — keine heuristischen Schreib-Tools auf AST-Basis ergänzen.
 - Eine neue Sprache ist ein Eintrag in `src/languages.ts`, kein sprachspezifischer Code in der Engine.

@@ -16,7 +16,7 @@ Aktueller Stand (von dem der Prompt ausgeht):
 
 Transfer des Repos auf den anderen PC: `git clone https://github.com/all-the-rest/refactor-mcp`
 (Branch `main`). Offline-Alternative: Git-Bundle (`git bundle create refactor-mcp.bundle main`).
-Paket-Tarball als Alternative: `npm pack` → `all-the.rest-refactor-mcp-0.1.0.tgz`.
+Paket-Tarball als Alternative: `pnpm pack` → `all-the.rest-refactor-mcp-0.1.0.tgz`.
 
 ---
 
@@ -42,9 +42,9 @@ dryRun nur als Option. Positionen sind 0-basiert (LSP, UTF-16).
 
 Schritt 1 — Stand verifizieren (vor jeder Änderung):
   git log --oneline -3 && git status
-  npm ci && npm run build && npm test
+  pnpm install --frozen-lockfile && pnpm run build && pnpm test
   Erwartung: Default-Suite grün (22 Tests; gated Real-/Tree-sitter-Tests übersprungen).
-  Optional, wenn Netz/Zeit es hergeben: REFACTOR_REAL_LSP=1 npm test
+  Optional, wenn Netz/Zeit es hergeben: REFACTOR_REAL_LSP=1 pnpm test
   (lädt per npx echte Server und testet TS-/Pyright-Rename + YAML-Nachladen).
   RAM: nur einen schweren Lauf zur Zeit; vorher MemAvailable in /proc/meminfo prüfen.
 
@@ -62,12 +62,12 @@ Führe sie aus, nicht nur vorbereiten:
      - Erwartung vor dem Publish: 404 / not found (Erstveröffentlichung).
        Steht dort bereits eine Version, beim Nutzer nachfragen statt Versionskonflikt zu erzeugen.
   3. Vor dem Publish die Gates frisch laufen lassen:
-       npm run build && npm test && npm pack --dry-run
+       pnpm run build && pnpm test && pnpm pack --dry-run
      - Tarball-Inhalt prüfen: dist/, README.md, LICENSE, package.json — keine
        node_modules, keine tests/, keine Secrets. prepack baut dist automatisch.
      - package.json hat bereits publishConfig.access=public; bin=refactor-mcp zeigt auf dist/index.js.
   4. Veröffentlichen:
-       npm publish --access public
+       pnpm publish --access public
      - Falls 2FA/OTP verlangt wird: Nutzer um OTP bitten. Bei Fehlern (Scope,
        Versionskonflikt, fehlende Rechte) den exakten Fehler zeigen und stoppen,
        statt Workarounds wie Namenswechsel zu erfinden.
@@ -101,7 +101,8 @@ Bekannte Grenzen / ehrliche Nicht-Verifikation (nicht als fertig verkaufen):
 
 Regeln:
   - Bei Tool-Änderungen die Tool-Tabelle in README.md mitactualisieren.
-  - Build, Tests und npm pack --dry-run müssen vor jeder Veröffentlichung grün sein.
+  - Build, Tests und pnpm pack --dry-run müssen vor jeder Veröffentlichung grün sein.
+  - Paketmanager ist pnpm (pnpm-lock.yaml); die Laufzeit-Auto-Install per npx bleibt unberührt.
   - Eine neue Sprache = Eintrag in src/languages.ts, kein sprachspezifischer Engine-Code.
 ```
 
@@ -111,10 +112,10 @@ Regeln:
 
 ```bash
 # Voraussetzung: npm login als Eigner von @all-the.rest, Version 0.1.0 noch nicht vergeben
-npm ci
-npm run build
-npm test
-npm pack --dry-run            # Inhalt gegenprüfen
-npm publish --access public   # Erstveröffentlichung
+pnpm install --frozen-lockfile
+pnpm run build
+pnpm test
+pnpm pack --dry-run            # Inhalt gegenprüfen
+pnpm publish --access public   # Erstveröffentlichung
 npm view @all-the.rest/refactor-mcp version
 ```

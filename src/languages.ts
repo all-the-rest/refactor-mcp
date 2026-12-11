@@ -48,7 +48,7 @@ function npm(
     npxPackage,
     npxBin,
     npxArgs,
-    installHint: `npm i -g ${npxPackage}  (or enable auto-install: REFACTOR_MCP_AUTO_INSTALL=1)`,
+    installHint: `pnpm add -g ${npxPackage}  (or enable auto-install: REFACTOR_MCP_AUTO_INSTALL=1)`,
   };
 }
 

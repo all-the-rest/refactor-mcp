@@ -31,7 +31,7 @@ was in der Umgebung verfügbar ist.
 **Verifiziert mit echten Servern:** TypeScript-Language-Server und Pyright
 (Cross-File-Rename; TS zusätzlich Extract-to-Variable) sowie YAML-Language-Server
 (Nachladen per npx ab leerem Cache) — siehe
-`tests/real-lsp.test.ts` (`REFACTOR_REAL_LSP=1 npm test`, lädt die Server per npx).
+`tests/real-lsp.test.ts` (`REFACTOR_REAL_LSP=1 pnpm test`, lädt die Server per npx).
 Alle anderen Sprachen laufen über dieselbe generische LSP-Engine und sind nicht
 einzeln gegengetestet.
 
@@ -127,7 +127,7 @@ Die AST-Tools sind optional und brauchen WASM-Grammatiken, die zur
 Einzelpakete, die ihre `.wasm` mitliefern:
 
 ```bash
-npm i tree-sitter-python tree-sitter-typescript tree-sitter-go tree-sitter-rust  # etc.
+pnpm add tree-sitter-python tree-sitter-typescript tree-sitter-go tree-sitter-rust  # etc.
 ```
 
 Alternativ `REFACTOR_MCP_TREESITTER_GRAMMARS=/pfad/zu/wasms` auf ein Verzeichnis
@@ -164,21 +164,41 @@ OpenCode (`~/.config/opencode/opencode.jsonc`, lokales Format):
 }
 ```
 
-Nach `npm publish` geht auch `npx -y @all-the.rest/refactor-mcp`.
+Nach `pnpm publish` geht auch `npx -y @all-the.rest/refactor-mcp`.
 
 ## Entwicklung
 
+Voraussetzung: Node ≥ 20 und pnpm (die Version steht gepinnt im
+`packageManager`-Feld von `package.json`; z. B. per Corepack oder als
+Standalone-Installation). Es gibt kein `package-lock.json` mehr —
+`pnpm-lock.yaml` ist das Lockfile.
+
 ```bash
-npm ci
-npm run build        # tsc → dist/
-npm test             # Unit + Fake-LSP-E2E + MCP-Protokoll-E2E (pretest baut dist)
-REFACTOR_REAL_LSP=1 npm test   # zusätzlich echte Server (npx-Downloads)
-npm pack --dry-run
+pnpm install --frozen-lockfile
+pnpm run build        # tsc → dist/
+pnpm test             # Unit + Fake-LSP-E2E + MCP-Protokoll-E2E (pretest baut dist)
+REFACTOR_REAL_LSP=1 pnpm test   # zusätzlich echte Server (npx-Downloads)
+pnpm pack --dry-run
 ```
 
 Tests mit optional installierter Grammar laufen automatisch mit
-(z. B. `npm i --no-save tree-sitter-python` lokal zum Entwickeln —
-wird **nicht** in `package.json` aufgenommen).
+(z. B. `pnpm add tree-sitter-python` lokal zum Entwickeln —
+wird **nicht** committet; danach `package.json`/`pnpm-lock.yaml` per
+`git checkout -- package.json pnpm-lock.yaml` zurücksetzen).
+
+### Veröffentlichung (npm, Trusted Publishing)
+
+Releases laufen über GitHub Actions (`.github/workflows/publish.yml`) mit
+npm **Trusted Publishing (OIDC)** — kein langlebiges npm-Token im Repo oder
+in GitHub Secrets. Ablauf: Version in `package.json` bumpen, Tag `v<version>`
+pushen; der Workflow installiert mit pnpm, baut, testet und publiziert mit
+`pnpm publish --access public --provenance`. Voraussetzung auf npmjs.com:
+Paket existiert bereits (Erst-Publish manuell per `npm login`), und ein
+Trusted Publisher ist konfiguriert (GitHub Actions, Org `all-the-rest`,
+Repo `refactor-mcp`, Workflow `publish.yml`, „npm publish“ erlaubt).
+Nach dem ersten erfolgreichen Trusted Publish wird der manuelle
+Token-Zugang auf npmjs.com wieder geschlossen („Require two-factor
+authentication and disallow tokens“).
 
 ### Neue Sprache hinzufügen
 

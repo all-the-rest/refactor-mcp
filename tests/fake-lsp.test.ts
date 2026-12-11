@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,7 +27,9 @@ function positionOf(text: string, needle: string): { line: number; character: nu
 }
 
 beforeAll(async () => {
-  dir = mkdtempSync(join(tmpdir(), 'refactor-mcp-test-'));
+  // realpath: the service reports real paths, but macOS tmpdir() is a
+  // /var -> /private/var symlink, so compare like with like.
+  dir = realpathSync(mkdtempSync(join(tmpdir(), 'refactor-mcp-test-')));
   aPath = join(dir, 'a.ts');
   bPath = join(dir, 'b.ts');
   writeFileSync(aPath, A_SRC);

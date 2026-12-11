@@ -108,7 +108,7 @@ export class TreeSitterInspector {
         throw new Error(
           `failed to load tree-sitter grammar ${wasm}: ${error instanceof Error ? error.message : String(error)}. ` +
           `The grammar WASM may have been built for a different web-tree-sitter ABI — ` +
-          `use a current per-language package (npm i tree-sitter-${grammar}) instead of old bundles like tree-sitter-wasms.`,
+          `use a current per-language package (pnpm add tree-sitter-${grammar}) instead of old bundles like tree-sitter-wasms.`,
         );
       }
       this.languages.set(grammar, lang);
@@ -116,7 +116,7 @@ export class TreeSitterInspector {
     }
     throw new Error(
       `tree-sitter grammar not found for ${filePath} (tried: ${grammars.join(', ')}). ` +
-      `Install a grammar package, e.g.: npm i tree-sitter-${grammars[0]}  ` +
+      `Install a grammar package, e.g.: pnpm add tree-sitter-${grammars[0]}  ` +
       `(or set REFACTOR_MCP_TREESITTER_GRAMMARS to a directory of .wasm grammars built for web-tree-sitter 0.27).`,
     );
   }
