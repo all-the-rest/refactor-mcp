@@ -1,0 +1,54 @@
+name: Publish Package
+
+# Publishes @all-the.rest/refactor-mcp to npm via Trusted Publishing (OIDC):
+# no long-lived npm token is stored in the repo or in GitHub Secrets.
+# The trusted publisher configured on npmjs.com must point at this file
+# (org/user: all-the-rest, repo: refactor-mcp, workflow: publish.yml).
+#
+# Release flow: bump "version" in package.json, then push a matching
+# tag v<version> (e.g. v0.1.1). workflow_dispatch is for manually
+# triggering a publish of the version currently in package.json.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  id-token: write # Required for OIDC trusted publishing
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      # Reads the pinned pnpm version from the packageManager field.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false # never cache in release builds
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - run: pnpm test
+
+      - name: Check tag matches package version
+        if: github.ref_type == 'tag'
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          version="$(node -p "require('./package.json').version")"
+          if [ "$tag" != "$version" ]; then
+            echo "Tag v$tag does not match package version $version"
+            exit 1
+          fi
+
+      # OIDC trusted publishing: the npm CLI machinery underneath pnpm
+      # exchanges the GitHub OIDC token automatically; provenance is
+      # generated for this public package from this public repository.
+      - run: pnpm publish --access public --provenance --no-git-checks
