@@ -81,6 +81,36 @@ describeReal('real typescript-language-server via npx', () => {
   }, 300_000);
 });
 
+describeReal('language server on-demand download (yaml via npx)', () => {
+  let service: RefactorService;
+  let dir: string;
+
+  afterAll(async () => {
+    await service?.close();
+    if (dir) rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('downloads and starts the YAML language server when it is not installed', async () => {
+    dir = mkdtempSync(join(tmpdir(), 'refactor-real-yaml-'));
+    const file = join(dir, 'config.yaml');
+    writeFileSync(file, 'foo: 1\nbar:\n  baz: true\n');
+
+    service = new RefactorService(loadConfig({
+      ...process.env,
+      REFACTOR_MCP_AUTO_INSTALL: '1',
+      REFACTOR_MCP_REQUEST_TIMEOUT_MS: '120000',
+    }));
+
+    const status = (await service.serverStatus(file)) as { available: boolean; via: string };
+    expect(status.available).toBe(true);
+    expect(status.via).toBe('npx');
+
+    const symbols = (await service.documentSymbols(file)) as { symbols: Array<{ name: string }> };
+    expect(symbols.symbols.map((s) => s.name)).toContain('foo');
+    expect(symbols.symbols.map((s) => s.name)).toContain('bar');
+  }, 300_000);
+});
+
 describeReal('real pyright via npx', () => {
   let service: RefactorService;
   let dir: string;

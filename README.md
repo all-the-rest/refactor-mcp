@@ -29,7 +29,8 @@ Pro Sprache weiß die Registry: Dateiextensionen → LSP-`languageId`, Server-Bi
 was in der Umgebung verfügbar ist.
 
 **Verifiziert mit echten Servern:** TypeScript-Language-Server und Pyright
-(Cross-File-Rename; TS zusätzlich Extract-to-Variable) — siehe
+(Cross-File-Rename; TS zusätzlich Extract-to-Variable) sowie YAML-Language-Server
+(Nachladen per npx ab leerem Cache) — siehe
 `tests/real-lsp.test.ts` (`REFACTOR_REAL_LSP=1 npm test`, lädt die Server per npx).
 Alle anderen Sprachen laufen über dieselbe generische LSP-Engine und sind nicht
 einzeln gegengetestet.
