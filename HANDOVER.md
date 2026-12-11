@@ -5,7 +5,7 @@ anderen PC und (2) die dazugehörigen Transfer-/Publish-Details als Referenz.
 
 Aktueller Stand (von dem der Prompt ausgeht):
 
-- Repo lokal unter `/projects/refactor-mcp`, Branch `master`, **kein Git-Remote**, **nicht auf npm veröffentlicht**
+- Repo öffentlich auf GitHub: `all-the-rest/refactor-mcp` (Branch `main`), **nicht auf npm veröffentlicht**
 - Paketname: `@all-the.rest/refactor-mcp`, Version `0.1.0`, `publishConfig.access = public`
 - Tests grün: Default-Suite 22 bestanden; echte Server (TypeScript, Pyright, YAML)
   per `REFACTOR_REAL_LSP=1` getestet (inkl. npx-Nachladen ab leerem Cache)
@@ -14,8 +14,8 @@ Aktueller Stand (von dem der Prompt ausgeht):
   bereits (`@all-the.rest/email-mcp@0.1.0` ist publiziert); Voraussetzung ist ein
   Login als Scope-Eigner auf dem Ziel-PC.
 
-Transfer des Repos auf den anderen PC: ein Git-Bundle genügt
-(`git bundle create refactor-mcp.bundle master`, im Ziel: `git clone refactor-mcp.bundle refactor-mcp`).
+Transfer des Repos auf den anderen PC: `git clone https://github.com/all-the-rest/refactor-mcp`
+(Branch `main`). Offline-Alternative: Git-Bundle (`git bundle create refactor-mcp.bundle main`).
 Paket-Tarball als Alternative: `npm pack` → `all-the.rest-refactor-mcp-0.1.0.tgz`.
 
 ---
@@ -24,8 +24,8 @@ Paket-Tarball als Alternative: `npm pack` → `all-the.rest-refactor-mcp-0.1.0.t
 
 ```text
 Du übernimmst das Projekt „refactor-mcp" auf diesem PC. Arbeitsverzeichnis wird
-~/refactor-mcp (aus dem mitgebrachten Git-Bundle refactor-mcp.bundle geklont,
-Branch master). Lies zuerst README.md (Architektur, Tool-Tabelle, Konfiguration)
+~/refactor-mcp (geklont von https://github.com/all-the-rest/refactor-mcp,
+Branch main). Lies zuerst README.md (Architektur, Tool-Tabelle, Konfiguration)
 und AGENTS.md (Projektregeln) vollständig.
 
 Was das Projekt ist:
@@ -86,11 +86,8 @@ Schritt 3 — Abschluss dieses Auftrags:
   - Kurzer Abschlussbericht: veröffentlichte Version + URL (npmjs.com/package/@all-the.rest/refactor-mcp),
     Testergebnisse, was verifiziert wurde (Test 5.5), offene Punkte.
   - Keine Secrets, Tokens oder Zugangsdaten in Bericht, Commits oder Dateien.
-  - Falls ein Git-Remote gewünscht ist: erst mit dem Nutzer abstimmen (kein Remote
-    ist bekannt); ggf. GitHub-Repo anlegen und master pushen. Das Bundle im
-    Zielverzeichnis ist kein Remote-Ersatz für die Zukunft — nach dem ersten Push
-    die Remote-URL in package.json repository nachziehen, falls publiziert wird
-    (Feld fehlt aktuell bewusst, weil kein Remote bekannt war).
+  - Git-Remote ist https://github.com/all-the-rest/refactor-mcp (öffentlich, Branch
+    main); Änderungen dorthin pushen. Das repository-Feld in package.json ist bereits gesetzt.
 
 Bekannte Grenzen / ehrliche Nicht-Verifikation (nicht als fertig verkaufen):
   - Außer TypeScript, Pyright und YAML sind die übrigen 29 Sprachen über dieselbe
