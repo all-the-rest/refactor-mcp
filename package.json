@@ -15,6 +15,19 @@
     "node": ">=20"
   },
   "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "refactoring",
+    "lsp",
+    "language-server",
+    "tree-sitter",
+    "ast",
+    "code-transformation"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "pretest": "tsc -p tsconfig.json",
