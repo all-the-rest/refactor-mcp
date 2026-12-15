@@ -1,11 +1,9 @@
 # Projektregeln — refactor-mcp
 
-- Keine Secrets im Repo; Konfiguration läuft nur über Environment-Variablen (Namen sind okay, Werte nie).
-- Jede Änderung an Tools die Tool-Tabelle in `README.md` aktualisieren.
-- Projekte der `tests/`-Suiten: Unit + Fake-LSP-E2E + MCP-Protokoll-E2E sind Default;
-  echte Sprachserver nur hinter `REFACTOR_REAL_LSP=1` (npx-Downloads).
-- `pnpm test`, `pnpm run build`, `pnpm pack --dry-run` und `ratchet check` (`ratchet.config.jsonc`, CI: `agent-gates.yml` + Publish) müssen grün sein, bevor abgegeben wird; Commits tragen einen `Verify:`-Footer.
-- Paketmanager ist pnpm (`pnpm-lock.yaml`, `packageManager`-Feld in `package.json`) — kein `package-lock.json`, kein npm für Repo-Tooling. Die Laufzeit-Auto-Install der Sprachserver per `npx` bleibt davon unberührt (Endnutzer-Verhalten).
-- Schreibende Refactorings kommen ausschließlich aus LSP-Servern (WorkspaceEdits).
-  Tree-sitter bleibt lesende Inspektion — keine heuristischen Schreib-Tools auf AST-Basis ergänzen.
-- Eine neue Sprache ist ein Eintrag in `src/languages.ts`, kein sprachspezifischer Code in der Engine.
+- Konfiguration nur per Umgebungsvariablen. Keine Secrets im Repo: Namen ja, Werte nie.
+- Refactorings dürfen nur WorkspaceEdits eines LSP-Servers anwenden. Tree-sitter bleibt lesende Inspektion; keine heuristischen AST-basierten Refactoring-Schreibtools.
+- Neue Sprachen in `src/languages.ts` registrieren, nicht in der Engine implementieren.
+- Bei Tool-Änderungen die Tabelle in `README.md` aktualisieren.
+- Repo: pnpm laut `package.json#packageManager` und `pnpm-lock.yaml`, kein npm oder `package-lock.json`. Sprachserver dürfen zur Laufzeit weiterhin per `npx` installiert werden.
+- `tests/`: Unit, Fake-LSP-E2E und MCP-Protokoll-E2E standardmäßig; echte Sprachserver nur mit `REFACTOR_REAL_LSP=1` (npx-Downloads).
+- Vor Abgabe: `pnpm test`, `pnpm run build`, `pnpm pack --dry-run` und `ratchet check` grün (`ratchet.config.jsonc`, CI: `agent-gates.yml` + Publish). Commits mit `Verify:`-Footer.
