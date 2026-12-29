@@ -37,6 +37,11 @@ describe('applyTextEdits', () => {
     expect(result).toBe('bar = bar + bar;\n');
   });
 
+  it('preserves array order for insertions at the same position', () => {
+    expect(applyTextEdits('base', [edit(0, 0, 0, 0, 'A'), edit(0, 0, 0, 0, 'B')])).toBe('ABbase');
+    expect(applyTextEdits('base', [edit(0, 0, 0, 0, 'A'), edit(0, 0, 0, 0, 'B'), edit(0, 0, 0, 1, 'X')])).toBe('ABXase');
+  });
+
   it('rejects overlapping edits', () => {
     const text = 'abcdef';
     expect(() => applyTextEdits(text, [edit(0, 0, 0, 4, 'x'), edit(0, 2, 0, 5, 'y')])).toThrow(/overlapping/);
