@@ -94,13 +94,14 @@ export function positionAt(text: string, offset: number): LspPosition {
 }
 
 export function applyTextEdits(text: string, edits: LspTextEdit[]): string {
-  const withOffsets = edits.map((edit) => ({
+  const withOffsets = edits.map((edit, index) => ({
+    index,
     start: offsetAt(text, edit.range.start),
     end: offsetAt(text, edit.range.end),
     newText: edit.newText,
   }));
   // Back-to-front so earlier offsets stay valid; reject overlaps.
-  withOffsets.sort((a, b) => b.start - a.start || b.end - a.end);
+  withOffsets.sort((a, b) => b.start - a.start || b.end - a.end || b.index - a.index);
   let result = text;
   let lastStart = Number.POSITIVE_INFINITY;
   for (const e of withOffsets) {
